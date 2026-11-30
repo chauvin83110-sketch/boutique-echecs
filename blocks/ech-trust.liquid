@@ -1,0 +1,63 @@
+{%- comment -%}
+  Bandeau de confiance en haut de la fiche produit (sous le prix) : 4 engagements réels, visibles sans défiler.
+  « Fabriqué à la main » est masqué pour les types listés dans « Types sans fabrication main ».
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product
+  assign show_hand = true
+  if block.settings.no_hand_types != blank and p.type != blank
+    assign excluded = block.settings.no_hand_types | split: ','
+    for t in excluded
+      assign tt = t | strip
+      if tt == p.type
+        assign show_hand = false
+      endif
+    endfor
+  endif
+-%}
+<ul class="ech-trust" role="list" {{ block.shopify_attributes }}>
+  {%- if show_hand and block.settings.hand != blank -%}
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-7a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3.3 14.6a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg>
+      <span>{{ block.settings.hand }}</span>
+    </li>
+  {%- endif -%}
+  {%- if block.settings.shipping != blank -%}
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
+      <span>{{ block.settings.shipping }}</span>
+    </li>
+  {%- endif -%}
+  {%- if block.settings.returns != blank -%}
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+      <span>{{ block.settings.returns }}</span>
+    </li>
+  {%- endif -%}
+  {%- if block.settings.split != blank -%}
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>
+      <span>{{ block.settings.split }}</span>
+    </li>
+  {%- endif -%}
+</ul>
+<style>
+  .ech-trust { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--ech-line, #DDD1BC); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; width: 100%; }
+  .ech-trust li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; line-height: 1.35; color: var(--ech-ink, #2B2118); }
+  .ech-trust svg { flex: none; margin-top: 1px; color: var(--ech-green, #23362B); }
+</style>
+
+{% schema %}
+{
+  "name": "Confiance (sous le prix)",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "hand", "label": "Fabrication", "default": "Fabriqué à la main, pièce par pièce" },
+    { "type": "text", "id": "no_hand_types", "label": "Types sans fabrication main (séparés par des virgules)", "default": "Accessoire, Coffret de rangement" },
+    { "type": "text", "id": "shipping", "label": "Livraison", "default": "Livraison offerte et suivie, taxes réglées" },
+    { "type": "text", "id": "returns", "label": "Retours", "default": "14 jours pour changer d'avis" },
+    { "type": "text", "id": "split", "label": "Paiement", "default": "Payez en 3 ou 4 fois (Klarna, PayPal)" }
+  ],
+  "presets": [{ "name": "Confiance (sous le prix)" }]
+}
+{% endschema %}

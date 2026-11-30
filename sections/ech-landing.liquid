@@ -77,6 +77,7 @@
   {%- if v.compare_at_price > v.price -%}
     <s>{{ v.compare_at_price | money }}</s>
   {%- endif -%}
+  {%- comment -%} Mention d'économie affichée même sans prix barré (ensembles, Google Merchant Center). {%- endcomment -%}
   {%- if s.saving != blank and product.type == 'Ensemble' -%}
     <span>{{ s.saving | escape }}</span>
   {%- endif -%}

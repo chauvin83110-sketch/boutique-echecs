@@ -126,7 +126,7 @@
     {% render 'unit-price', price: unit_price, measurement: selected_variant.unit_price_measurement %}
   {%- endif -%}
 </div>
-{%- comment -%} Ensembles : pas de prix barré (règles Google Merchant Center). L'économie est dite en texte. {%- endcomment -%}
+{%- comment -%} Ensembles : pas de prix barré depuis le 30/11/2026 (règles Google Merchant Center : un prix barré doit être un ancien prix réellement pratiqué). L'économie est dite en texte. {%- endcomment -%}
 {%- if product_resource.type == 'Ensemble' -%}
   <small class="ech-price-note">10 % de moins que les mêmes articles achetés séparément.</small>
 {%- endif -%}

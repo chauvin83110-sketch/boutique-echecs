@@ -72,6 +72,7 @@
       {%- if product.price_varies -%}À partir de {% endif -%}{{ product.price | money }}
       {%- unless product.available -%} <span class="ech-card__soldout">Épuisé</span>{%- endunless -%}
     </p>
+    {%- comment -%} Ensembles : économie dite en texte, sans prix barré (Google Merchant Center). {%- endcomment -%}
     {%- if product.type == 'Ensemble' -%}<p class="ech-price-note">10 % de moins que les articles achetés séparément.</p>{%- endif -%}
   </div>
 </article>

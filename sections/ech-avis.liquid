@@ -35,7 +35,8 @@
 </div>
 
 {%- assign avis = avis | strip -%}
-{%- if avis != blank -%}
+{%- comment -%} 30/11 : masqué par défaut (Google Merchant Center, règle « présentation trompeuse » : avis ne portant pas sur notre boutique). Réactivable dans l'éditeur. {%- endcomment -%}
+{%- if section.settings.show_partner and avis != blank -%}
 <style>
   .ech-avis { max-width: 1180px; margin: 0 auto; padding: 56px 20px; border-top: 1px solid var(--ech-line); color: var(--ech-ink); }
   .ech-avis h2 { font-family: var(--ech-serif); font-weight: 500; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; margin: .3rem 0 .6rem; }
@@ -69,6 +70,7 @@
   "tag": "section",
   "class": "ech-section",
   "settings": [
+    { "type": "checkbox", "id": "show_partner", "label": "Afficher les avis de l'atelier partenaire", "default": false },
     { "type": "text", "id": "kicker", "label": "Surtitre", "default": "Ils ont ce modèle chez eux" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Ce qu'en disent ceux qui l'ont en main" },
     { "type": "text", "id": "short", "label": "Mention courte (obligatoire, visible)", "default": "Avis d'acheteurs de notre atelier partenaire" },

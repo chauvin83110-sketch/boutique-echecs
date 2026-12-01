@@ -85,31 +85,26 @@
     <div
       class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-custom-popover"
     >
-      <shopify-account
-        menu="{{ customer_account_menu }}"
+      {%- comment -%}
+        1/12 : simple lien vers le compte au lieu du composant <shopify-account>.
+        Le composant chargeait ~150 Ko (fenêtre de connexion Shop, police GT Standard) sur chaque page,
+        avant la photo produit sur téléphone. Le clic mène à la page de connexion Shopify.
+      {%- endcomment -%}
+      <a
+        href="{{ routes.account_url }}"
+        class="account-button__link"
+        aria-label="{{ 'content.account_title' | t }}"
         {% if account_actions_style != blank %}
           style="{{ account_actions_style }}"
         {% endif %}
       >
-        {% if customer %}
-          <div class="account-button__fallback"></div>
-        {% else %}
-          <span
-            slot="signed-out-avatar"
-            class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}"
-          >
-            {{ 'content.account_title' | t }}
-          </span>
-
-          <span
-            slot="signed-out-avatar"
-            class="{% if display_style != 'icon' %}desktop:hidden{% endif %}"
-            aria-hidden="true"
-          >
-            {{ account_icon }}
-          </span>
-        {% endif %}
-      </shopify-account>
+        <span class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
+          {{ 'content.account_title' | t }}
+        </span>
+        <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">
+          {{ account_icon }}
+        </span>
+      </a>
     </div>
   {% endif %}
 
@@ -162,6 +157,13 @@
     color: var(--color-account-icon);
     transition: color var(--header-content-transition-timing);
     -webkit-font-smoothing: antialiased;
+  }
+
+  .account-button__link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
   }
 
   shopify-account {

@@ -10,6 +10,8 @@
 /* ---- 1. Haut de page : moins de hauteur avant le contenu ---- */
 .ech-promo { padding: 6px 14px; font-size: .74rem; line-height: 1.4; }
 .ech-promo__timer { margin-left: 2px; }
+/* 1/12 : réserve les 2 lignes du bandeau Noël avant que le minuteur se remplisse (évite que la page saute). */
+@media (max-width: 540px) { .ech-promo__text { min-height: calc(2 * 1.4em); } }
 
 [id*="header_announcements"] .announcement-bar { padding-block: 7px !important; }
 [id*="header_announcements"] .announcement-bar__text { font-size: .74rem !important; line-height: 1.35; }

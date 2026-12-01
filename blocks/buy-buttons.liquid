@@ -230,12 +230,19 @@
             add_to_cart_text: add_to_cart_text
           %}
 
+          {%- comment -%}
+            1/12 (oui d'axel) : bouton PayPal / paiement express retiré des fiches produit.
+            Il chargeait ~400 Ko de code PayPal avant l'affichage de la fiche sur téléphone.
+            PayPal, Klarna et la carte restent proposés au paiement. Pour le remettre : supprimer ce commentaire autour.
+          {%- endcomment -%}
+          {%- comment -%}
           {% content_for 'block',
             type: 'accelerated-checkout',
             id: 'accelerated-checkout',
             can_add_to_cart: can_add_to_cart,
             form_obj: form
           %}
+          {%- endcomment -%}
         </div>
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           </span>

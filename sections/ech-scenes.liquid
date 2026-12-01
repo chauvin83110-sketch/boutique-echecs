@@ -11,10 +11,12 @@
   <ul class="ech-scenes__grid" role="list">
     {%- for block in section.blocks -%}
       {%- liquid
+        assign set = false
         if block.settings.image != blank
           assign src = block.settings.image | image_url: width: 1100
         elsif block.settings.asset != blank
           assign src = block.settings.asset | asset_url
+          assign set = true
         else
           assign src = blank
         endif
@@ -24,7 +26,7 @@
         <a class="ech-scene" href="{{ href }}">
           <span class="ech-scene__media">
             {%- if src != blank -%}
-              <img src="{{ src }}" alt="{{ block.settings.alt | default: block.settings.title | escape }}" loading="lazy" style="object-position: {{ block.settings.position | default: '50% 50%' }};" width="800" height="1000">
+              <img src="{{ src }}"{% if set %} srcset="{% render 'ech-asset-srcset', url: src, widths: '400,600,800' %}" sizes="(min-width: 990px) 25vw, 50vw"{% endif %} alt="{{ block.settings.alt | default: block.settings.title | escape }}" loading="lazy" style="object-position: {{ block.settings.position | default: '50% 50%' }};" width="800" height="1000">
             {%- else -%}
               {{ 'image' | placeholder_svg_tag: 'ech-scene__ph' }}
             {%- endif -%}

@@ -34,7 +34,7 @@
 -%}
 <div class="ech-shero{% if src == blank %} ech-shero--plain{% endif %}">
   {%- if src != blank -%}
-    <div class="ech-shero__media"><img src="{{ src }}" alt="{{ c.title | escape }}" fetchpriority="high" loading="eager" width="1672" height="941"></div>
+    <div class="ech-shero__media"><img src="{{ src }}"{% if c.image == blank %} srcset="{% render 'ech-asset-srcset', url: src, widths: '400,750,1100,1600,2400' %}" sizes="100vw"{% endif %} alt="{{ c.title | escape }}" fetchpriority="high" loading="eager" width="1672" height="941"></div>
   {%- endif -%}
   <div class="ech-shero__text ech-wrap">
     {%- if section.settings.kicker != blank -%}<p class="ech-kicker">{{ section.settings.kicker }}</p>{%- endif -%}

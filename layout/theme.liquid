@@ -28,6 +28,9 @@
       {%- endif -%}
     {%- endif -%}
     {%- render 'seo-breadcrumbs' -%}
+    {%- comment -%} Polices du texte et des titres préchargées : évite le saut de mise en page quand elles arrivent (CLS mobile). {%- endcomment -%}
+    <link rel="preload" as="font" type="font/woff2" href="{{ settings.type_body_font | font_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ settings.type_heading_font | font_url }}" crossorigin>
     {%- render 'stylesheets' -%}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}

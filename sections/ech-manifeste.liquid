@@ -8,7 +8,7 @@
 -%}
 <div class="ech-mani ech-mani--{{ section.settings.image_side }} ech-mani--{{ section.settings.tone | default: 'sand' }}">
   <div class="ech-mani__media">
-    <img src="{{ src }}" alt="{{ section.settings.alt | escape }}" loading="lazy" class="ech-mani__img" width="1122" height="1402">
+    <img src="{{ src }}"{% if section.settings.image == blank %} srcset="{% render 'ech-asset-srcset', url: src, widths: '400,750,1100' %}" sizes="(min-width: 750px) 50vw, 100vw"{% endif %} alt="{{ section.settings.alt | escape }}" loading="lazy" class="ech-mani__img" width="1122" height="1402">
   </div>
   <div class="ech-mani__text">
     {%- if section.settings.kicker != blank -%}<p class="ech-kicker">{{ section.settings.kicker }}</p>{%- endif -%}

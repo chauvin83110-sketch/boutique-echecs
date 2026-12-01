@@ -1,0 +1,7 @@
+{%- comment -%}
+  srcset pour une image du thème (assets/*.jpg) : le CDN Shopify la redimensionne avec &width=
+  et la sert en AVIF/WebP. Évite d'envoyer l'image pleine taille aux téléphones.
+  Paramètres : url (sortie de asset_url), widths (ex. '400,750,1100').
+{%- endcomment -%}
+{%- assign ws = widths | default: '400,750,1100' | split: ',' -%}
+{%- for w in ws -%}{{ url }}&width={{ w }} {{ w }}w{%- unless forloop.last -%}, {% endunless -%}{%- endfor -%}

@@ -58,7 +58,7 @@
     {%- if settings.logo == blank -%}
       {%- comment -%} Logo Maison Roszada livré avec le thème (remplaçable dans Paramètres du thème > Logo) {%- endcomment -%}
       <img
-        src="{{ 'logo-roszada.png' | asset_url }}"
+        src="{{ 'logo-roszada.png' | asset_url }}&width=600"
         alt="{{ shop.name | escape }}"
         width="891"
         height="310"

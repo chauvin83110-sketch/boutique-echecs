@@ -11,6 +11,7 @@
     assign src_d = img | image_url: width: 2400
   else
     assign src_d = section.settings.asset_desktop | asset_url
+    assign set_d = true
   endif
   if img_m != blank
     assign src_m = img_m | image_url: width: 1100
@@ -18,13 +19,14 @@
     assign src_m = img | image_url: width: 1100
   else
     assign src_m = section.settings.asset_mobile | default: section.settings.asset_desktop | asset_url
+    assign set_m = true
   endif
   assign alt = section.settings.alt | default: section.settings.title | escape
 -%}
 <div class="ech-amb ech-amb--{{ section.settings.text_side }} ech-amb--{{ section.settings.tone }}" id="ech-amb-{{ section.id }}">
   <picture class="ech-amb__media">
-    <source media="(max-width: 749px)" srcset="{{ src_m }}">
-    <img src="{{ src_d }}" alt="{{ alt }}" class="ech-amb__img" style="object-position: {{ section.settings.position }};" {% if section.settings.heading_tag == "h1" %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} width="1672" height="941">
+    <source media="(max-width: 749px)" srcset="{% if set_m %}{% render 'ech-asset-srcset', url: src_m, widths: '400,600,800,1100' %}{% else %}{{ src_m }}{% endif %}" sizes="100vw">
+    <img src="{{ src_d }}"{% if set_d %} srcset="{% render 'ech-asset-srcset', url: src_d, widths: '1100,1600,2400' %}" sizes="100vw"{% endif %} alt="{{ alt }}" class="ech-amb__img" style="object-position: {{ section.settings.position }};" {% if section.settings.heading_tag == "h1" %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} width="1672" height="941">
   </picture>
   <div class="ech-amb__text">
     {%- if section.settings.kicker != blank -%}<p class="ech-kicker">{{ section.settings.kicker }}</p>{%- endif -%}

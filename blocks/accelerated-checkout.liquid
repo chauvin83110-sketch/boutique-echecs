@@ -17,7 +17,12 @@
 %}
 
 {% capture accelerated_checkout_button %}
-  {% if product != blank and form_obj != blank %}
+  {%- comment -%}
+    1/12 (oui d'axel) : pas de bouton PayPal / paiement express sur les fiches produit.
+    Il chargeait ~400 Ko de code PayPal avant l'affichage sur téléphone. PayPal reste au paiement.
+    Pour le remettre : retirer « and request.page_type != 'product' ».
+  {%- endcomment -%}
+  {% if product != blank and form_obj != blank and request.page_type != 'product' %}
     {{ form_obj | payment_button }}
   {% endif %}
 {% endcapture %}
